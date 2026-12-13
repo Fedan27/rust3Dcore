@@ -11,8 +11,8 @@ src/
 ├── geometry/
 │   ├── mod.rs
 │   ├── curves.rs // Кривые
-│   ├── surfaces.rs // 2D примитивы
-│   ├── solids.rs // 3D примитивы
+│   ├── surfaces.rs // Поверхности
+│   ├── solids.rs // Объёмные примитивы
 │   └── dimensions.rs  // Перечисления примитивов разных размерностей
 ├── operations/
 │   ├── mod.rs
@@ -21,4 +21,5 @@ src/
 └── csg/
     ├── mod.rs 
     └── tree.rs // CSG дерево и операции над ним
+
 ```
