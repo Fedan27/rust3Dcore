@@ -1,5 +1,10 @@
-use crate::primitives::*;
+use crate::geometry::*;
+use crate::math::{Point3, Vector3};
 use std::ops::{Add, Sub};
+
+pub trait Transformable {
+    fn translate(self, v: Vector3) -> Self;
+}
 
 // Точка и Вектор
 impl Add<Vector3> for Point3 {
@@ -42,6 +47,11 @@ macro_rules! impl_translate_single {
                 res
             }
         }
+        impl Transformable for $t {
+            fn translate(self, v: Vector3) -> Self {
+                self + v
+            }
+        }
     };
 }
 
@@ -49,7 +59,7 @@ impl_translate_single!(Sphere, center);
 impl_translate_single!(Circle, center);
 impl_translate_single!(Ellipse, center);
 impl_translate_single!(Cone, apex);
-impl_translate_single!(Box, center);
+impl_translate_single!(BoundingBox, center);
 
 macro_rules! impl_translate_multi {
     ($t:ty, $($pos_field:ident),+) => {
@@ -71,6 +81,11 @@ macro_rules! impl_translate_multi {
                     res.$pos_field = res.$pos_field - v;
                 )+
                 res
+            }
+        }
+        impl Transformable for $t {
+            fn translate(self, v: Vector3) -> Self {
+                self + v
             }
         }
     };
@@ -97,6 +112,11 @@ macro_rules! impl_translate_wrapper {
                 let mut res = self;
                 res.base = res.base - v;
                 res
+            }
+        }
+        impl Transformable for $t {
+            fn translate(self, v: Vector3) -> Self {
+                self + v
             }
         }
     };

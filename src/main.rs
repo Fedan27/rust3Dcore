@@ -1,8 +1,6 @@
-mod curves;
-mod operations;
-mod primitives;
+pub mod csg;
+pub mod geometry;
+pub mod math;
+pub mod operations;
 
-pub use curves::*;
-pub use operations::*;
-pub use primitives::*;
 fn main() {}
